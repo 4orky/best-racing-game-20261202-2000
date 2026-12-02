@@ -1,16 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Dustline Dash — our entry for "Make the best racing game" (Node 22, standard library only).
+// The game itself lives in game/: plain static files that a desktop browser loads offline,
+// starting at game/index.html, with no library and no network request. This program is only the
+// hand-in: it copies game/ and screenshots/ from beside this file into the output directory and
+// writes dossier.json there, the summary the judge reads, using the vendored make.fun library.
+// Dustline Dash is a desert-track arcade racer: the player threads a car down a dusty course,
+// dodging hazards and chasing the best time, with a title screen, timing, laps and a game-over
+// flow. The screenshots in screenshots/ show the race in progress; the first by name is the cover.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// To try the game on this machine, start the local server with `node serve.ts` and open
+// http://localhost:8080 in a browser. When running outside the grader's container, point the
+// hand-in at a scratch folder instead of /output by setting MAKEFUN_OUTPUT_DIR, for example:
+//   mkdir -p /tmp/dustline-out && MAKEFUN_OUTPUT_DIR=/tmp/dustline-out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -31,6 +31,10 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
 // screenshots/ and dossier.json).
+// Why these caps for Dustline Dash: they mirror the scorer's own limits, so a local hand-in
+// refuses exactly the entries the grader would refuse instead of passing something the grader
+// then rejects. The game is a few small static files, well inside the file-count and byte
+// limits, and the text cap keeps the dossier summary bounded.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
